@@ -1,0 +1,174 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevent scrolling for the full game canvas */
+    background-color: #050510;
+    touch-action: none; /* Crucial for disabling default touch panning/zooming on mobile */
+    font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+canvas {
+    display: block;
+    outline: none; /* Remove focus outlines */
+}
+
+#game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    /* Glassmorphism background */
+    background: rgba(10, 10, 20, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 60px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+#hud-container {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-sizing: border-box;
+    color: #fff;
+    font-weight: 700;
+    font-size: 24px;
+    text-shadow: 0px 0px 10px rgba(0, 255, 255, 0.8);
+    pointer-events: none;
+    z-index: 50;
+}
+
+#hud-container div {
+    /* Glassmorphism HUD */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 10px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s;
+}
+
+#game-over-screen h1 {
+    font-size: 56px;
+    font-weight: 900;
+    margin: 0 0 20px 0;
+    /* Neon Text Effect */
+    color: #ff0055;
+    text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff0055;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#final-stats {
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#final-stats p {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 12px 0;
+    color: #ddd;
+}
+
+#final-score, #final-coins {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+#high-score {
+    color: #00ffff !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8) !important;
+}
+
+.restart-msg {
+    font-size: 18px;
+    font-weight: 300;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.3; }
+}
+
+#pause-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    background: rgba(10, 10, 20, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 40px 60px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+#pause-screen h1 {
+    font-size: 56px;
+    font-weight: 900;
+    margin: 0 0 20px 0;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#pause-btn {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    transition: transform 0.1s, background 0.2s, color 0.2s;
+}
+
+#pause-btn:hover {
+    background: rgba(0, 255, 255, 0.2) !important;
+    color: #00ffff;
+    transform: translateX(-50%) scale(1.1);
+}

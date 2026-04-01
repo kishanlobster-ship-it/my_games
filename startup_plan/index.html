@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Runner 3D</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Include Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <!-- HUD Layer -->
+    <div id="hud-container">
+        <div id="score-display">DISTANCE: 0 m</div>
+        <div id="pause-btn" style="pointer-events: auto; cursor: pointer; user-select: none;" title="Pause (P)">⏸</div>
+        <div id="coin-display">COINS: 0</div>
+    </div>
+
+    <!-- Simple UI for Game Over -->
+    <div id="game-over-screen" style="display: none;">
+        <h1>CRASHED!</h1>
+        <div id="final-stats">
+            <p id="final-score">SCORE: 0 m</p>
+            <p id="final-coins">COINS: 0</p>
+            <p id="high-score">BEST: 0 m</p>
+        </div>
+        <p class="restart-msg">Tap or Any Key to Restart</p>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" style="display: none;">
+        <h1>PAUSED</h1>
+        <p class="restart-msg">Tap or Press P to Resume</p>
+    </div>
+    <!-- Game logic -->
+    <script src="game.js"></script>
+</body>
+</html>
